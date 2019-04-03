@@ -45,21 +45,6 @@ No custom code or styling should be done in these classes. If you want to have a
 
 * (There might be missing attributes in the UIKitStyle classes, feel free to add them, this is a work in progress)
 
-### How about BankingRightUI?
-
-  BankingRight should follow the same pattern UIKitStyle does as closely as possible (this is not always possible);
-
-The views “Hierarchy and Composition” must match the style class its “Hierarchy and Composition”
-
-If there is a custom subview, then that subview should also have its own style class. For example, if there are four `UILabel` in a view, then that view its style class should have four `LabelStyle`s. 
-
-This should be true for every `UIViewController` and custom views we have in BRUI.
-
-
-### Migration  
-
-The migration of the BankingRightUI component styling will happen one component at the time. When you are going to re-do the styling of a component, make sure you do it completely. Also make sure to notify the team member across project about the changes that are going to be merged and make them a reviewer on your PR. Do not deprecate or leave two possible ways to style the class in the style class. This will cause there to be additional logic written in the code that is not necessary. 
-
 ### The deal with UINavigationController:
 
 If you look at how `UIKit` is setup with regards to `UINavigationController` and `UIViewController`, you will see that, even though `UIViewController` does not own the `UINavigationController`, it does have an attribute that gives you access to it. For better or for worse, this attribute is what is used mostly to modify the `UINavigationController` style. This is the reason we made the decision to add a `NavigationControllerStyle` as a property of `ViewControllerStyle`. However `UINavigationController` also inherits from `ViewControllerStyle`. This means it is possible to do this. 
